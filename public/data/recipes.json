@@ -1,0 +1,678 @@
+[
+  {
+    "id": 1,
+    "name": "Chicken Fried Rice",
+    "description": "Chicken Fried Rice, a simple lunch recipe for your personal collection.",
+    "image": "/images/chicken-fried-rice.jpg",
+    "category": "Lunch",
+    "prepTime": 15,
+    "cookTime": 15,
+    "servings": 2,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "Cooked rice",
+        "quantity": 2,
+        "unit": "cups"
+      },
+      {
+        "name": "Chicken breast",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Egg",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "instructions": [
+      "Cut chicken and carrot into small pieces.",
+      "Cook chicken in a hot pan until done.",
+      "Add carrot and cook briefly.",
+      "Scramble the egg in the pan.",
+      "Add rice and soy sauce; stir-fry until hot.",
+      "Serve immediately."
+    ],
+    "tags": [
+      "quick",
+      "rice",
+      "chicken",
+      "high-protein"
+    ],
+    "isFavorite": false
+  },
+  {
+    "id": 2,
+    "name": "Vegetable Momo",
+    "description": "Vegetable Momo, a simple snacks recipe for your personal collection.",
+    "image": "/images/vegetable-momo.jpg",
+    "category": "Snacks",
+    "prepTime": 35,
+    "cookTime": 15,
+    "servings": 4,
+    "difficulty": "Medium",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 2,
+        "unit": "cups"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": 2,
+        "unit": "cups"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "instructions": [
+      "Knead flour and water into a smooth dough.",
+      "Finely chop the vegetables.",
+      "Mix vegetables with garlic, soy sauce, and salt.",
+      "Roll dough into small circles.",
+      "Add filling and fold to seal.",
+      "Steam for 12–15 minutes."
+    ],
+    "tags": [
+      "nepali",
+      "dumplings",
+      "vegetarian",
+      "steamed"
+    ],
+    "isFavorite": true
+  },
+  {
+    "id": 3,
+    "name": "Classic Pancakes",
+    "description": "Classic Pancakes, a simple breakfast recipe for your personal collection.",
+    "image": "/images/classic-pancakes.jpg",
+    "category": "Breakfast",
+    "prepTime": 10,
+    "cookTime": 15,
+    "servings": 3,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 1.5,
+        "unit": "cups"
+      },
+      {
+        "name": "Milk",
+        "quantity": 1.25,
+        "unit": "cups"
+      },
+      {
+        "name": "Egg",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Baking powder",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Butter",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "instructions": [
+      "Mix flour, baking powder, and sugar.",
+      "Whisk in milk, egg, and melted butter.",
+      "Heat a lightly greased pan.",
+      "Pour in batter and cook until bubbles appear.",
+      "Flip and cook until golden."
+    ],
+    "tags": [
+      "breakfast",
+      "quick",
+      "vegetarian",
+      "sweet"
+    ],
+    "isFavorite": false
+  },
+  {
+    "id": 4,
+    "name": "Creamy Tomato Pasta",
+    "description": "Creamy Tomato Pasta, a simple dinner recipe for your personal collection.",
+    "image": "/images/creamy-tomato-pasta.jpg",
+    "category": "Dinner",
+    "prepTime": 10,
+    "cookTime": 20,
+    "servings": 2,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 3,
+        "unit": "pieces"
+      },
+      {
+        "name": "Cooking cream",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Dried oregano",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "instructions": [
+      "Boil pasta until al dente.",
+      "Chop tomatoes and mince garlic.",
+      "Cook garlic briefly in olive oil.",
+      "Add tomatoes and oregano; simmer until soft.",
+      "Stir in cream.",
+      "Toss pasta in the sauce and serve."
+    ],
+    "tags": [
+      "pasta",
+      "vegetarian",
+      "comfort-food"
+    ],
+    "isFavorite": true
+  },
+  {
+    "id": 5,
+    "name": "Aloo Paratha",
+    "description": "Aloo Paratha, a simple breakfast recipe for your personal collection.",
+    "image": "/images/aloo-paratha.jpg",
+    "category": "Breakfast",
+    "prepTime": 25,
+    "cookTime": 20,
+    "servings": 4,
+    "difficulty": "Medium",
+    "ingredients": [
+      {
+        "name": "Whole wheat flour",
+        "quantity": 2,
+        "unit": "cups"
+      },
+      {
+        "name": "Potato",
+        "quantity": 3,
+        "unit": "pieces"
+      },
+      {
+        "name": "Cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Coriander leaves",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Green chilli",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "instructions": [
+      "Boil, peel, and mash potatoes.",
+      "Mix potatoes with cumin, coriander, chilli, and salt.",
+      "Knead flour with water into a soft dough.",
+      "Fill dough portions with potato mixture.",
+      "Roll gently into flatbreads.",
+      "Cook on a pan with oil until golden on both sides."
+    ],
+    "tags": [
+      "breakfast",
+      "vegetarian",
+      "potato",
+      "flatbread"
+    ],
+    "isFavorite": false
+  },
+  {
+    "id": 6,
+    "name": "Mango Smoothie",
+    "description": "Mango Smoothie, a simple drinks recipe for your personal collection.",
+    "image": "/images/mango-smoothie.jpg",
+    "category": "Drinks",
+    "prepTime": 5,
+    "cookTime": 0,
+    "servings": 2,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "Mango",
+        "quantity": 1,
+        "unit": "large"
+      },
+      {
+        "name": "Plain yogurt",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "name": "Honey",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 4,
+        "unit": "pieces"
+      }
+    ],
+    "instructions": [
+      "Peel and chop the mango.",
+      "Add all ingredients to a blender.",
+      "Blend until smooth.",
+      "Taste and adjust sweetness.",
+      "Pour into glasses and serve."
+    ],
+    "tags": [
+      "drink",
+      "mango",
+      "quick",
+      "vegetarian"
+    ],
+    "isFavorite": false
+  },
+  {
+    "id": 7,
+    "name": "Grilled Chicken Salad",
+    "description": "Grilled Chicken Salad, a simple lunch recipe for your personal collection.",
+    "image": "/images/grilled-chicken-salad.jpg",
+    "category": "Lunch",
+    "prepTime": 15,
+    "cookTime": 12,
+    "servings": 2,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "Chicken breast",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Lettuce",
+        "quantity": 2,
+        "unit": "cups"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon juice",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "instructions": [
+      "Season chicken with salt and pepper.",
+      "Grill or pan-cook until fully cooked.",
+      "Rest the chicken, then slice it.",
+      "Wash and chop the vegetables.",
+      "Mix lemon juice and olive oil.",
+      "Arrange vegetables, add chicken, and dress the salad."
+    ],
+    "tags": [
+      "lunch",
+      "salad",
+      "high-protein",
+      "gluten-free"
+    ],
+    "isFavorite": false
+  },
+  {
+    "id": 8,
+    "name": "Chocolate Mug Cake",
+    "description": "Chocolate Mug Cake, a simple dessert recipe for your personal collection.",
+    "image": "/images/chocolate-mug-cake.jpg",
+    "category": "Dessert",
+    "prepTime": 5,
+    "cookTime": 2,
+    "servings": 1,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "quantity": 4,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Cocoa powder",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Milk",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Baking powder",
+        "quantity": 0.25,
+        "unit": "tsp"
+      }
+    ],
+    "instructions": [
+      "Mix flour, cocoa, sugar, and baking powder in a large mug.",
+      "Add milk and oil.",
+      "Stir until no dry pockets remain.",
+      "Microwave for 60–90 seconds.",
+      "Cool briefly before eating."
+    ],
+    "tags": [
+      "dessert",
+      "chocolate",
+      "quick",
+      "microwave"
+    ],
+    "isFavorite": true
+  },
+  {
+    "id": 9,
+    "name": "Vegetable Fried Noodles",
+    "description": "Vegetable Fried Noodles, a simple dinner recipe for your personal collection.",
+    "image": "/images/vegetable-fried-noodles.jpg",
+    "category": "Dinner",
+    "prepTime": 15,
+    "cookTime": 10,
+    "servings": 2,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "Noodles",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Capsicum",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "cloves"
+      }
+    ],
+    "instructions": [
+      "Cook noodles according to packet instructions and drain.",
+      "Slice the vegetables.",
+      "Heat oil in a wok or large pan.",
+      "Stir-fry garlic and vegetables for 3–4 minutes.",
+      "Add noodles and soy sauce.",
+      "Toss until hot and well combined."
+    ],
+    "tags": [
+      "noodles",
+      "vegetarian",
+      "quick",
+      "dinner"
+    ],
+    "isFavorite": false
+  },
+  {
+    "id": 10,
+    "name": "Banana Oatmeal",
+    "description": "Banana Oatmeal, a simple breakfast recipe for your personal collection.",
+    "image": "/images/banana-oatmeal.jpg",
+    "category": "Breakfast",
+    "prepTime": 5,
+    "cookTime": 8,
+    "servings": 1,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "Rolled oats",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "name": "Banana",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Honey",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cinnamon",
+        "quantity": 0.25,
+        "unit": "tsp"
+      }
+    ],
+    "instructions": [
+      "Add oats and milk to a saucepan.",
+      "Cook over medium-low heat, stirring occasionally.",
+      "Simmer until creamy, about 5–8 minutes.",
+      "Slice the banana.",
+      "Serve oats topped with banana, honey, and cinnamon."
+    ],
+    "tags": [
+      "breakfast",
+      "vegetarian",
+      "quick",
+      "oats"
+    ],
+    "isFavorite": false
+  },
+  {
+    "id": 11,
+    "name": "Nepali Chicken Curry",
+    "description": "Nepali Chicken Curry, a simple dinner recipe for your personal collection.",
+    "image": "/images/nepali-chicken-curry.jpg",
+    "category": "Dinner",
+    "prepTime": 15,
+    "cookTime": 35,
+    "servings": 4,
+    "difficulty": "Medium",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "quantity": 2,
+        "unit": "pieces"
+      },
+      {
+        "name": "Tomato",
+        "quantity": 2,
+        "unit": "pieces"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Turmeric",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cumin powder",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "instructions": [
+      "Prepare the chicken and chop the vegetables.",
+      "Cook onions in oil until golden.",
+      "Add ginger and garlic; cook briefly.",
+      "Add spices and chicken; stir to coat.",
+      "Add tomatoes and cook until soft.",
+      "Add water, cover, and simmer until chicken is fully cooked.",
+      "Adjust seasoning and serve with rice."
+    ],
+    "tags": [
+      "nepali",
+      "chicken",
+      "curry",
+      "dinner"
+    ],
+    "isFavorite": true
+  },
+  {
+    "id": 12,
+    "name": "Cucumber Lemon Water",
+    "description": "Cucumber Lemon Water, a simple drinks recipe for your personal collection.",
+    "image": "/images/cucumber-lemon-water.jpg",
+    "category": "Drinks",
+    "prepTime": 5,
+    "cookTime": 0,
+    "servings": 4,
+    "difficulty": "Easy",
+    "ingredients": [
+      {
+        "name": "Cucumber",
+        "quantity": 0.5,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Water",
+        "quantity": 1,
+        "unit": "litre"
+      },
+      {
+        "name": "Mint leaves",
+        "quantity": 8,
+        "unit": "leaves"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 6,
+        "unit": "pieces"
+      }
+    ],
+    "instructions": [
+      "Wash cucumber, lemon, and mint.",
+      "Slice cucumber and lemon.",
+      "Add slices and mint to a jug.",
+      "Pour in water and chill for at least 20 minutes.",
+      "Add ice and serve."
+    ],
+    "tags": [
+      "drink",
+      "quick",
+      "no-cook",
+      "vegetarian"
+    ],
+    "isFavorite": false
+  }
+]
