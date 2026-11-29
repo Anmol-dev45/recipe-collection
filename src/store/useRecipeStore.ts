@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { recipeService } from "../services/recipeService";
 import { useAuthStore } from "./useAuthStore";
 import type {
   CreateRecipeDto,
@@ -13,20 +14,18 @@ interface RecipeState {
   loading: boolean;
   error: string | null;
 
-  setLoading: (loading: boolean) => void;
-  setError: (error: string | null) => void;
-  setSeedRecipes: (recipes: Recipe[]) => void;
+  fetchRecipes: (options?: { force?: boolean }) => Promise<void>;
   addRecipe: (dto: CreateRecipeDto) => Recipe;
   updateRecipe: (id: number, dto: UpdateRecipeDto) => void;
   deleteRecipe: (id: number) => void;
   toggleFavorite: (id: number) => void;
-  resetStore: () => void;
+  resetRecipes: () => Promise<void>;
 }
 
 function requireAuthUser() {
   const user = useAuthStore.getState().user;
   if (!user) {
-    throw new Error("Please sign in to perform this action.");
+    throw new Error("Please sign in to modify recipes.");
   }
   return user;
 }
@@ -43,16 +42,26 @@ export const useRecipeStore = create<RecipeState>()(
       loading: false,
       error: null,
 
-      setLoading: (loading) => set({ loading }),
-      setError: (error) => set({ error }),
+      fetchRecipes: async ({ force = false } = {}) => {
+        if (get().hasLoadedSeed && !force) return;
 
-      setSeedRecipes: (recipes) =>
-        set({
-          items: recipes,
-          hasLoadedSeed: true,
-          loading: false,
-          error: null,
-        }),
+        set({ loading: true, error: null });
+        try {
+          const recipes = await recipeService.fetchSeedRecipes();
+          set({
+            items: recipes,
+            hasLoadedSeed: true,
+            loading: false,
+            error: null,
+          });
+        } catch (err) {
+          set({
+            error:
+              err instanceof Error ? err.message : "Failed to load recipes.",
+            loading: false,
+          });
+        }
+      },
 
       addRecipe: (dto) => {
         const user = requireAuthUser();
@@ -105,6 +114,7 @@ export const useRecipeStore = create<RecipeState>()(
         if (index === -1) {
           throw new Error(`Recipe with id ${id} not found.`);
         }
+
         const next = [...current];
         next[index] = {
           ...current[index],
@@ -113,12 +123,10 @@ export const useRecipeStore = create<RecipeState>()(
         set({ items: next, error: null });
       },
 
-      resetStore: () =>
-        set({
-          items: [],
-          hasLoadedSeed: false,
-          error: null,
-        }),
+      resetRecipes: async () => {
+        set({ items: [], hasLoadedSeed: false, error: null });
+        await get().fetchRecipes({ force: true });
+      },
     }),
     {
       name: "coursework.recipes.store",
