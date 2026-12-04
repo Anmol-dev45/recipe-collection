@@ -50,6 +50,7 @@ export const useAuthStore = create<AuthState>()(
               u.password === password,
           );
 
+
           if (!match) {
             throw new Error("Invalid email or password.");
           }

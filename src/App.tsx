@@ -1,10 +1,20 @@
 import { Route, Routes } from "react-router";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { useRecipeStore } from "./store/useRecipeStore";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import { Home } from "./pages/Home";
 
 function App() {
+  const receipes = useRecipeStore((s) => s.items);
   return (
     <Routes>
-      <Route path="/" element={<div>Home</div>} />
+      <Route
+        path="/"
+        element={
+          <Home />
+        }
+      />
       <Route
         path="/protected"
         element={
@@ -13,7 +23,8 @@ function App() {
           </ProtectedRoute>
         }
       />
-      <Route path="/login" element={<div>Login</div>} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
     </Routes>
   );
 }

@@ -20,7 +20,7 @@ export interface Recipe {
   instructions: string[];
   tags: string[];
   isFavorite: boolean;
-  createdBy: number | undefined
+  createdBy?: number;
 }
 
 export type CreateRecipeDto = Omit<Recipe, "id" | "createdBy">;
