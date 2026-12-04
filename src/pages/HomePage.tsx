@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { useAuthStore } from "../store/useAuthStore";
 import { useRecipeStore } from "../store/useRecipeStore";
 
-export function Home() {
+const  HomePage = () => {
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const recepies = useRecipeStore((s) => s.items);
@@ -44,7 +44,7 @@ export function Home() {
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 pt-6 sm:px-6 lg:px-8">
-        <span className="text-sm font-medium text-stone-500">Home</span>
+        <span className="text-sm font-medium text-stone-500">HomePage</span>
 
         <div ref={menuRef} className="relative">
           {user ? (
@@ -106,3 +106,6 @@ export function Home() {
     </div>
   );
 }
+
+
+export default HomePage
