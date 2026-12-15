@@ -1,111 +1,79 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
-import { useAuthStore } from "../store/useAuthStore";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router";
+import FilterBar from "../components/FilterBar";
+import RecipeCard from "../components/RecipeCard";
 import { useRecipeStore } from "../store/useRecipeStore";
 
-const  HomePage = () => {
-  const user = useAuthStore((s) => s.user);
-  const logout = useAuthStore((s) => s.logout);
-  const recepies = useRecipeStore((s) => s.items);
+const HomePage = () => {
   const navigate = useNavigate();
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const recipes = useRecipeStore((s) => s.items);
+  const fetchRecipes = useRecipeStore((s: any) => s.fetchRecipes);
+  const toggleFavorite = useRecipeStore(
+    (s: any) => s.toggleFavorite ?? s.toggleSave ?? s.toggleBookmark,
+  );
+
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (typeof fetchRecipes === "function" && recipes.length === 0) {
+      fetchRecipes();
+    }
+  }, [fetchRecipes, recipes.length]);
 
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setMenuOpen(false);
-      }
-    };
+  const filteredRecipes = useMemo(() => {
+    if (selectedCategory === "All") return recipes;
+    return recipes.filter(
+      (item) =>
+        item.category?.toLowerCase() === selectedCategory.toLowerCase(),
+    );
+  }, [recipes, selectedCategory]);
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleOutsideClick);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [menuOpen]);
-
-  const handleLogout = () => {
-    setMenuOpen(false);
-    logout();
-    navigate("/login", { replace: true });
+  const isSaved = (id: number) => {
+    const recipe = recipes.find((r) => r.id === id) as any;
+    return Boolean(recipe?.isFavorite ?? recipe?.saved);
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 pt-6 sm:px-6 lg:px-8">
-        <span className="text-sm font-medium text-stone-500">HomePage</span>
+    <div className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-5 overflow-x-clip bg-stone-50 px-4 py-5 text-stone-900 sm:px-5 lg:gap-8 lg:px-8 lg:py-8">
+      <FilterBar selected={selectedCategory} onSelect={setSelectedCategory} />
 
-        <div ref={menuRef} className="relative">
-          {user ? (
-            <>
-              <button
-                type="button"
-                aria-haspopup="menu"
-                aria-expanded={menuOpen}
-                onClick={() => setMenuOpen((prev) => !prev)}
-                className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-2xs transition hover:bg-stone-100"
-              >
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-stone-900 text-[11px] font-bold text-white">
-                  {user.name.charAt(0).toUpperCase()}
-                </span>
-                <span>Account</span>
-              </button>
-
-              {menuOpen && (
-                <div
-                  role="menu"
-                  className="absolute right-0 z-30 mt-2 w-52 rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg"
-                >
-                  <div className="border-b border-stone-100 px-3 py-2">
-                    <p className="truncate text-xs font-semibold text-stone-900">
-                      {user.name}
-                    </p>
-                    <p className="truncate text-[11px] text-stone-500">
-                      {user.email}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={handleLogout}
-                    className="mt-1 flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
-                  >
-                    <span>Log out</span>
-                  </button>
-                </div>
-              )}
-            </>
-          ) : (
-            <Link
-              to="/login"
-              className="inline-flex items-center rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-stone-800"
-            >
-              Sign in
-            </Link>
-          )}
+      {filteredRecipes.length === 0 ? (
+        <div className="rounded-2xl bg-white p-6 text-center shadow-xs sm:p-8">
+          <p className="font-serif text-xl font-medium text-stone-900">
+            No recipes in {selectedCategory}
+          </p>
+          <p className="mt-1 font-sans text-sm text-stone-600">
+            Select another category or add a new recipe to get started.
+          </p>
         </div>
-      </div>
+      ) : (
+        <section className="flex w-full min-w-0 flex-col gap-3 lg:gap-4">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-serif text-2xl font-medium leading-8 text-stone-900 lg:text-[28px]">
+              {selectedCategory === "All" ? "All Recipes" : selectedCategory}
+            </h2>
+            <span className="font-sans text-xs font-medium text-stone-500">
+              {filteredRecipes.length}{" "}
+              {filteredRecipes.length === 1 ? "recipe" : "recipes"}
+            </span>
+          </div>
 
-      <div>
-        {recepies?.map((r) => (
-          <div key={r.id}>{r.name}</div>
-        ))}
-      </div>
+          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {filteredRecipes.map((item) => (
+              <RecipeCard
+                key={item.id}
+                saved={isSaved(item.id)}
+                item={item}
+                onSelect={(id) => navigate(`/recipes/${id}`)}
+                onToggleSave={toggleFavorite}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
-}
+};
 
-
-export default HomePage
+export default HomePage;

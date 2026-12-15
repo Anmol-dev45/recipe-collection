@@ -1,5 +1,7 @@
+import HomePage from "./HomePage";
+
 const CollectionsPage = () => {
-  return <div>CollectionsPage</div>;
+  return <HomePage />;
 };
 
 export default CollectionsPage;
