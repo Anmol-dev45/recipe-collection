@@ -8,7 +8,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router";
-import { useAuthStore } from "../store/useAuthStore";
 
 interface NavItem {
   label: string;
