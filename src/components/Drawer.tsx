@@ -56,7 +56,9 @@ const Drawer = ({ open, onNewRecipe }: DrawerProps) => {
       {open && (
         <aside
           aria-label="Sidebar navigation"
-          className="hidden w-64 shrink-0 flex-col justify-between border-r border-stone-200/80 bg-white/85 px-4 py-6 lg:flex"
+          className={`${
+            open ? "w-64" : "w-20"
+          } hidden shrink-0 flex-col border-r border-stone-200 bg-white transition-all lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)] lg:overflow-y-auto`}
         >
           <nav className="flex flex-col gap-1">
             {DESKTOP_ITEMS.map(({ label, to, icon: Icon }) => (
@@ -78,16 +80,7 @@ const Drawer = ({ open, onNewRecipe }: DrawerProps) => {
             ))}
           </nav>
 
-          {user && (
-            <div className="rounded-xl border border-stone-200/80 bg-stone-50 p-3">
-              <p className="truncate font-sans text-xs font-semibold text-stone-900">
-                {user.name}
-              </p>
-              <p className="truncate font-sans text-[11px] text-stone-500">
-                {user.email}
-              </p>
-            </div>
-          )}
+          
         </aside>
       )}
 
@@ -142,6 +135,6 @@ const Drawer = ({ open, onNewRecipe }: DrawerProps) => {
       </nav>
     </>
   );
-}
+};
 
-export default Drawer
+export default Drawer;
