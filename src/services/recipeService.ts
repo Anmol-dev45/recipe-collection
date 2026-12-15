@@ -2,7 +2,7 @@ import type { Recipe } from "../types/Recipe";
 
 export const recipeService = {
   async fetchSeedRecipes(): Promise<Recipe[]> {
-    const response = await fetch("/data/recipes.json");
+    const response = await fetch(`${import.meta.env.BASE_URL}data/recipes.json`);
     if (!response.ok) {
       throw new Error(
         `Failed to load /data/recipes.json (HTTP ${response.status}).`,

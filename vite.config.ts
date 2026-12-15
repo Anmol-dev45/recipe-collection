@@ -4,11 +4,11 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
-  base: "/recipe-collection",
-});
+  base: command === "build" ? "/recipe-collection/" : "/",
+}));
