@@ -70,12 +70,10 @@ const Register = () => {
         </div>
 
         <div className="relative z-10 mt-10 max-w-sm lg:mt-0">
-          <p className="font-sans text-xs font-semibold uppercase leading-4 tracking-wide text-white/90 lg:hidden">
+          <p className="font-sans text-xs font-semibold uppercase leading-4 tracking-wide text-white/90">
             START YOUR COOKBOOK
           </p>
-          <p className="hidden font-sans text-xs font-semibold uppercase leading-4 tracking-wide text-white/90 lg:block">
-            SEASONAL KITCHEN JOURNAL
-          </p>
+         
 
           <h1 className="mt-1 font-serif text-3xl font-medium leading-8 text-white lg:mt-3 lg:text-4xl lg:font-normal lg:leading-10">
             <span className="lg:hidden">Create your kitchen table</span>
@@ -95,9 +93,9 @@ const Register = () => {
       <main className="flex w-full flex-col items-center justify-between px-5 py-6 lg:justify-center lg:p-16">
         <div className="w-full max-w-md lg:max-w-sm">
           <div className="hidden lg:mb-8 lg:flex lg:flex-col lg:gap-1.5">
-            <p className="font-sans text-xs font-semibold uppercase leading-4 tracking-wide text-orange-800">
+            {/* <p className="font-sans text-xs font-semibold uppercase leading-4 tracking-wide text-orange-800">
               JOIN THE KITCHEN
-            </p>
+            </p> */}
             <h2 className="font-serif text-4xl font-normal leading-10 text-stone-900">
               Create your account
             </h2>
