@@ -18,7 +18,7 @@ const FilterBar = ({ selected, onSelect }: FilterBarProps) => {
     <div
       role="tablist"
       aria-label="Recipe categories"
-      className="flex w-full min-w-0 gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:overflow-visible lg:pb-0"
+      className="flex w-full min-w-0 gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:overflow-visible lg:pb-0"
     >
       {CATEGORIES.map((category) => {
         const isSelected = selected === category;

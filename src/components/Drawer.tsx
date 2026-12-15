@@ -39,7 +39,6 @@ interface DrawerProps {
 }
 
 const Drawer = ({ open, onNewRecipe }: DrawerProps) => {
-  const user = useAuthStore((s) => s.user);
   const navigate = useNavigate();
 
   const handleNewRecipe = () => {
